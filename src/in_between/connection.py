@@ -351,6 +351,8 @@ class RoomManager:
                     if candidate_id == player_id:
                         continue
 
+                    if candidate.get("connection_id") is None:
+                        continue
                     candidate["role"] = "host"
 
                     room["host_player_id"] = candidate_id
@@ -402,6 +404,39 @@ class RoomManager:
                 if room["status"] != "waiting":
                     raise ValueError("The game has already started.")
 
+                names = [p["name"] for p in room["players"].values()]
+
+                if len(names) < 2:
+                    raise ValueError("At least two players must join before starting.")
+
+                game = Game(names)
+
+                room["game"] = game.to_storage_dict()
+                room["status"] = "playing"
+
+                events = [{"type": "GAME_STARTED", "state": game.to_dict()}]
+
+                return None, events
+
+            if action == "PLAY_AGAIN":
+
+                if player["role"] != "host":
+                    raise ValueError("Only the host can start a new game.")
+
+                old_game = room["game"]
+
+                if room["status"] != "playing" or old_game is None:
+                    raise ValueError("There is no finished game to restart.")
+
+                if old_game["winner_player_no"] is None:
+                    raise ValueError("The current game is still in progress.")
+
+                for pid in [
+                    pid
+                    for pid, p in room["players"].items()
+                    if p["connection_id"] is None
+                ]:
+                    del room["players"][pid]
                 names = [p["name"] for p in room["players"].values()]
 
                 if len(names) < 2:
