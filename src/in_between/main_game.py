@@ -136,9 +136,9 @@ class Game:
         game.players = []
 
         for player_data in data["players"]:
-            player = Player(player_data["name"], player_data["player_no"])
-
-            player.money = player_data["money"]
+            player = Player(
+                player_data["name"], player_data["player_no"], player_data["money"]
+            )
 
             player.hand = [tuple(card) for card in player_data["hand"]]
 
