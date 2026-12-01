@@ -30,7 +30,10 @@ class Game:
         deck_temp = deck.copy()
         random.shuffle(deck_temp)
         self.deck = deck_temp
-        self.players = [Player(name, i) for i, name in enumerate(names)]
+        money_per_player = 200 * len(names)
+        self.players = [
+            Player(name, i, money_per_player) for i, name in enumerate(names)
+        ]
         self.current_player_index = 0
         self.pot = 0
         self.winner = None
@@ -312,8 +315,8 @@ class Game:
 
 
 class Player:
-    def __init__(self, name, player_no):
-        self.money = 1000
+    def __init__(self, name, player_no, money):
+        self.money = money
         self.player_no = player_no
         self.name = name
         self.hand = []
