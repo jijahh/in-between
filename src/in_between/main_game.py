@@ -40,14 +40,14 @@ class Game:
         self.start_round()
 
     def start_round(self):
-        if self.check_winner():
-            return self.check_winner()
         self.deck = deck.copy()
         random.shuffle(self.deck)
         for player in self.players:
             player.hand = [self.deck.pop() for _ in range(2)]
             player.money -= 20
             self.pot += 20
+        if self.check_winner():
+            return self.check_winner()
         return None
 
     def draw_card(self, player):
