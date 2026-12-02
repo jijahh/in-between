@@ -40,6 +40,7 @@ class Game:
         self.start_round()
 
     def start_round(self):
+        self.check_winner()
         self.deck = deck.copy()
         random.shuffle(self.deck)
         for player in self.players:
