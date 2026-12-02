@@ -40,13 +40,15 @@ class Game:
         self.start_round()
 
     def start_round(self):
-        self.check_winner()
+        if self.check_winner():
+            return self.check_winner()
         self.deck = deck.copy()
         random.shuffle(self.deck)
         for player in self.players:
             player.hand = [self.deck.pop() for _ in range(2)]
             player.money -= 20
             self.pot += 20
+        return None
 
     def draw_card(self, player):
         if self.deck:
@@ -77,7 +79,9 @@ class Game:
         self.current_player_index = next_index % len(self.players)
         event = None
         if next_index >= len(self.players) or self.pot <= 0:
-            self.start_round()
+            if self.start_round():
+                event = self.start_round()
+                return event
             event = {
                 "type": "ROUND_STARTED",
                 "message": "A new round has started. All players have been dealt new hands.",
