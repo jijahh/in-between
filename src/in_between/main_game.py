@@ -57,9 +57,9 @@ class Game:
             player.drawn_card = None
 
     def check_winner(self, reason=None):
-        active_players = [p for p in self.players if p.money > 0]
-        if len(active_players) == 1:
-            self.winner = active_players[0]
+        self.players = [p for p in self.players if p.money > 0]
+        if len(self.players) == 1:
+            self.winner = self.players[0]
             event = {
                 "type": "GAME_OVER",
                 "winner": self.winner.name,
